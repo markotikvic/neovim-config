@@ -26,7 +26,7 @@ function config_lazy()
   require("lazy").setup({
     spec = {
       -- add your plugins here
-      { 'vim-scripts/AutoComplPop' },
+      --{ 'vim-scripts/AutoComplPop' },
       { 'junegunn/fzf' },
       { 'junegunn/fzf.vim' },
       { 'tpope/vim-fugitive' },
@@ -67,6 +67,32 @@ function config_lazy()
       { "savq/melange-nvim" },
       { "wtfox/jellybeans.nvim", name = "jellybeans" },
       { "ellisonleao/gruvbox.nvim" },
+      {
+        'saghen/blink.cmp',
+        version = '1.*',
+        opts = {
+          keymap = {
+            preset = 'default',
+            ['<C-n>'] = { 'show', 'show_documentation', 'hide_documentation' },
+            ['<C-k>'] = { 'select_prev', 'fallback_to_mappings' },
+            ['<C-j>'] = { 'select_next', 'fallback_to_mappings' },
+            ['<Return>'] = { 'select_and_accept', 'fallback' },
+            ['<C-s>'] = { 'show_signature', 'hide_signature', 'fallback' },
+          },
+          appearance = {
+            nerd_font_variant = 'mono'
+          },
+          completion = {
+            menu = { auto_show = false },
+            documentation = { auto_show = false }
+          },
+          sources = {
+            default = { 'lsp', 'path', 'snippets', 'buffer' },
+          },
+          fuzzy = { implementation = "prefer_rust_with_warning" }
+        },
+        opts_extend = { "sources.default" }
+      },
     },
     -- Configure any other settings here. See the documentation for more details.
     -- colorscheme that will be used when installing plugins.
@@ -107,6 +133,7 @@ function config_vim_o()
 	vim.o.switchbuf = vim.o.switchbuf..",usetab,newtab"
 	vim.cmd([[match ErrorMsg '\s\+$']]) -- Red color for trailing whitespaces
   vim.cmd([[set mouse=]])
+  vim.cmd([[set completeopt-=preview]])
 end
 
 function config_theme()
@@ -435,6 +462,7 @@ function config_clang_common()
     let g:clang_format#code_style = "google"
   ]])
 	vim.lsp.config('clangd', {})
+	vim.lsp.enable('clangd')
 end
 
 function config_cpp()
@@ -478,7 +506,7 @@ function config_lsp_diagnostics()
   )
 end
 
-function config_languages()
+function config_lsp()
   config_clang_common()
 	config_dotnet()
 	config_dart()
@@ -514,7 +542,6 @@ function config_go()
 	vim.lsp.config('gopls', {})
 	vim.lsp.enable('gopls')
   --Stop scratch window from opening(gocode->neocomplete)
-  vim.cmd([[set completeopt-=preview]])
   vim.g.go_fmt_command = "goimports"
 end
 
@@ -529,7 +556,7 @@ function config_neovim()
   config_theme()
   config_telescope()
   config_treesitter()
-  config_languages()
+  config_lsp()
 end
 
 config_neovim()
