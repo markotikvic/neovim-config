@@ -43,6 +43,7 @@ function config_lazy()
       { 'OmniSharp/omnisharp-vim' },
       { 'rhysd/vim-clang-format' },
       { 'averms/black-nvim' },
+      { 'nvim-mini/mini.pick' },
       {
         'nvim-telescope/telescope-fzf-native.nvim',
         build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install'
@@ -51,7 +52,6 @@ function config_lazy()
         'nvim-telescope/telescope.nvim', tag = 'v0.2.0',
         dependencies = { 'nvim-lua/plenary.nvim' }
       },
-      { 'jonarrien/telescope-cmdline.nvim' },
       { 'udalov/kotlin-vim' },
       { "rust-lang/rust.vim" },
       {
@@ -76,7 +76,7 @@ function config_lazy()
             ['<C-n>'] = { 'show', 'show_documentation', 'hide_documentation' },
             ['<C-k>'] = { 'select_prev', 'fallback_to_mappings' },
             ['<C-j>'] = { 'select_next', 'fallback_to_mappings' },
-            ['<Return>'] = { 'select_and_accept', 'fallback' },
+            ['<CR>'] = { 'select_and_accept', 'fallback' },
             ['<C-s>'] = { 'show_signature', 'hide_signature', 'fallback' },
           },
           appearance = {
@@ -232,6 +232,22 @@ function config_theme_moonfly()
   vim.cmd([[colorscheme moonfly]])
 end
 
+function config_minipick()
+  require('mini.pick').setup({
+    mappings = {
+      move_down  = '<C-j>',
+      move_up    = '<C-k>',
+    },
+    options = {
+      -- Whether to show content from bottom to top
+      content_from_bottom = true,
+    }
+  })
+	vim.keymap.set('n', '<leader>a', ':Pick buffers<CR>')
+	vim.keymap.set('n', '<leader>z', ':Pick files<CR>')
+	vim.keymap.set('n', '<leader>s', ':Pick grep_live<CR>')
+end
+
 function config_telescope()
   require('telescope').setup{
     defaults = {
@@ -251,34 +267,13 @@ function config_telescope()
         --sort_lastused = true,
         mappings = {
           i = {
-            ["<c-d>"] = "delete_buffer",
+            ["<C-d>"] = "delete_buffer",
           }
         }
       },
     },
-    extensions = {
-      cmdline = {
-        -- Adjust telescope picker size and layout
-        picker = {
-          layout_config = {
-            width  = 120,
-            height = 25,
-          }
-        },
-        -- Adjust your mappings
-        mappings    = {
-          complete      = '<Tab>',
-          run_selection = '<C-CR>',
-          run_input     = '<CR>',
-        },
-        -- Triggers any shell command using overseer.nvim (`:!`)
-        overseer    = {
-          enabled = false,
-        },
-      },
-    }
+    extensions = {},
   }
-  require("telescope").load_extension('cmdline')
 
   local builtin = require('telescope.builtin')
 	vim.keymap.set('n', '<leader>a', builtin.buffers, {})
@@ -298,30 +293,30 @@ end
 function config_key_mappings()
 	-- Navigate the autocomplete box with <C-j> and <C-k>
 	vim.keymap.set('i', '<c-j>', function()
-		if vim.fn.pumvisible() == 1 then return '<c-n>' end
-		return '<c-j>'
+		if vim.fn.pumvisible() == 1 then return '<C-n>' end
+		return '<C-j>'
 	end, { expr = true, noremap = true })
 
 	vim.keymap.set('i', '<c-k>', function()
-		if vim.fn.pumvisible() == 1 then return '<c-p>' end
-		return '<c-k>'
+		if vim.fn.pumvisible() == 1 then return '<C-p>' end
+		return '<C-k>'
 	end, { expr = true, noremap = true })
 
   -- normal mode
 	vim.keymap.set('n', 'D', '"_D')
 	vim.keymap.set('n', 'dd', '"_dd')
-	vim.keymap.set('n', '<c-n>', '<cmd>split<cr>')
-	vim.keymap.set('n', '<c-m>', '<cmd>vsplit<cr>')
-	vim.keymap.set('n', '<cr>', '<cmd>vsplit<cr>') -- mandatory in order for c-m to work in neovim
-	vim.keymap.set('n', '<leader>gf', '<cmd>only<cr> gf')
-	vim.keymap.set('n', '<c-d>', '<cmd>q<cr>')
-	vim.keymap.set('n', '<leader>c', '<cmd>noh<cr>')
-	vim.keymap.set('n', '<leader>vim', '<cmd>e $MYVIMRC<cr>')
+	vim.keymap.set('n', '<C-n>', ':split<CR>')
+	vim.keymap.set('n', '<C-m>', ':vsplit<CR>')
+	vim.keymap.set('n', '<CR>', ':vsplit<CR>') -- mandatory in order for c-m to work in neovim
+	vim.keymap.set('n', '<leader>gf', ':only<CR> gf')
+	vim.keymap.set('n', '<C-d>', ':q<CR>')
+	vim.keymap.set('n', '<leader>c', ':noh<CR>')
+	vim.keymap.set('n', '<leader>vim', ':e $MYVIMRC<CR>')
 	vim.keymap.set('n', '<leader>Y', 'ggVG"+y') -- select entire buffer
 	vim.keymap.set('n', '<leader>re', ':%s/<C-r><C-w>\\C//gc<Left><Left><Left>')
 	vim.keymap.set('n', '<leader>ry', ':%s/<C-r>"\\C//gc<Left><Left><Left>')
 	vim.keymap.set('n', '<leader>R', ':%s//gc<Left><Left><Left>')
-	vim.keymap.set('n', 'E', ':Explore<cr>')
+	vim.keymap.set('n', 'E', ':Explore<CR>')
   -- normal mode: LSP
 	vim.keymap.set('n', '<leader>fm', vim.lsp.buf.format)
 	vim.keymap.set('n', '<leader>fD', vim.lsp.buf.declaration)
@@ -341,10 +336,10 @@ function config_key_mappings()
 	vim.keymap.set('v', '<leader>ry', 'y:s/<C-r>"//gc<Left><Left><Left>') -- rename from clipboard
 
   -- insert mode
-	vim.keymap.set('i', '<c-l>', '<Right>')
-  vim.keymap.set('i', '<c-h>', '<Left>')
-	vim.keymap.set('i', '<c-k>', '<Up>')
-	vim.keymap.set('i', '<c-j>', '<Down>')
+	vim.keymap.set('i', '<C-l>', '<Right>')
+  vim.keymap.set('i', '<C-h>', '<Left>')
+	vim.keymap.set('i', '<C-k>', '<Up>')
+	vim.keymap.set('i', '<C-j>', '<Down>')
 end
 
 function config_dotnet()
@@ -554,7 +549,8 @@ function config_neovim()
   config_vim_o()
   config_key_mappings()
   config_theme()
-  config_telescope()
+  --config_telescope()
+  config_minipick()
   config_treesitter()
   config_lsp()
 end
