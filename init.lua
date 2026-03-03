@@ -110,35 +110,35 @@ function config_status_line()
 end
 
 function config_vim_o()
-	vim.cmd([[filetype plugin indent on]])
+  vim.cmd([[filetype plugin indent on]])
   vim.g.acp_ignorecaseOption = 0
   vim.g.acp_enableAtStartup = 0
-	vim.o.encoding = "utf-8"
-	vim.o.autoindent = true
-	vim.o.tabstop = 8
-	vim.o.shiftwidth = 8
-	vim.o.expandtab = false
+  vim.o.encoding = "utf-8"
+  vim.o.autoindent = true
+  vim.o.tabstop = 8
+  vim.o.shiftwidth = 8
+  vim.o.expandtab = false
   vim.o.number = true
-	vim.o.relativenumber = true
-	vim.o.wrap = true
-	vim.o.formatoptions = vim.o.formatoptions.."r" -- Continue comments on new lines
-	vim.o.hlsearch = true
-	vim.o.incsearch = true
-	vim.o.ignorecase = true
-	vim.o.wildmode = "longest,list,full" -- Completion rules
-	vim.o.switchbuf = vim.o.switchbuf..",usetab,newtab"
-	vim.cmd([[match ErrorMsg '\s\+$']]) -- Red color for trailing whitespaces
+  vim.o.relativenumber = true
+  vim.o.wrap = true
+  vim.o.formatoptions = vim.o.formatoptions.."r" -- Continue comments on new lines
+  vim.o.hlsearch = true
+  vim.o.incsearch = true
+  vim.o.ignorecase = true
+  vim.o.wildmode = "longest,list,full" -- Completion rules
+  vim.o.switchbuf = vim.o.switchbuf..",usetab,newtab"
+  vim.cmd([[match ErrorMsg '\s\+$']]) -- Red color for trailing whitespaces
   vim.cmd([[set mouse=]])
   vim.cmd([[set completeopt-=preview]])
 end
 
 function config_theme()
-	vim.o.cursorline = true
-	vim.o.hidden = true
-	vim.o.background = "dark"
-	vim.o.termguicolors = true
-	vim.o.syntax = "on"
-	vim.o.syntax = "enable"
+  vim.o.cursorline = true
+  vim.o.hidden = true
+  vim.o.background = "dark"
+  vim.o.termguicolors = true
+  vim.o.syntax = "on"
+  vim.o.syntax = "enable"
   --vim.o.cc = "81"
   config_theme_gruvbox()
   config_status_line()
@@ -182,9 +182,9 @@ function config_minipick()
       content_from_bottom = true,
     }
   })
-	vim.keymap.set('n', '<leader>a', ':Pick buffers<CR>')
-	vim.keymap.set('n', '<leader>z', ':Pick files<CR>')
-	vim.keymap.set('n', '<leader>s', ':Pick grep_live<CR>')
+  vim.keymap.set('n', '<leader>a', ':Pick buffers<CR>')
+  vim.keymap.set('n', '<leader>z', ':Pick files<CR>')
+  vim.keymap.set('n', '<leader>s', ':Pick grep_live<CR>')
 end
 
 function config_telescope()
@@ -215,9 +215,9 @@ function config_telescope()
   }
 
   local builtin = require('telescope.builtin')
-	vim.keymap.set('n', '<leader>a', builtin.buffers, {})
-	vim.keymap.set('n', '<leader>z', builtin.find_files, {})
-	vim.keymap.set('n', '<leader>s', builtin.live_grep, {})
+  vim.keymap.set('n', '<leader>a', builtin.buffers, {})
+  vim.keymap.set('n', '<leader>z', builtin.find_files, {})
+  vim.keymap.set('n', '<leader>s', builtin.live_grep, {})
 end
 
 function config_treesitter()
@@ -230,79 +230,79 @@ function config_treesitter()
 end
 
 function config_key_mappings()
-	-- Navigate the autocomplete box with <C-j> and <C-k>
-	vim.keymap.set('i', '<c-j>', function()
-		if vim.fn.pumvisible() == 1 then return '<C-n>' end
-		return '<C-j>'
-	end, { expr = true, noremap = true })
+  -- Navigate the autocomplete box with <C-j> and <C-k>
+  vim.keymap.set('i', '<c-j>', function()
+    if vim.fn.pumvisible() == 1 then return '<C-n>' end
+    return '<C-j>'
+  end, { expr = true, noremap = true })
 
-	vim.keymap.set('i', '<c-k>', function()
-		if vim.fn.pumvisible() == 1 then return '<C-p>' end
-		return '<C-k>'
-	end, { expr = true, noremap = true })
+  vim.keymap.set('i', '<c-k>', function()
+    if vim.fn.pumvisible() == 1 then return '<C-p>' end
+    return '<C-k>'
+  end, { expr = true, noremap = true })
 
   -- normal mode
-	vim.keymap.set('n', 'D', '"_D')
-	vim.keymap.set('n', 'dd', '"_dd')
-	vim.keymap.set('n', '<C-n>', ':split<CR>')
-	vim.keymap.set('n', '<C-m>', ':vsplit<CR>')
-	vim.keymap.set('n', '<CR>', ':vsplit<CR>') -- mandatory in order for c-m to work in neovim
-	vim.keymap.set('n', '<leader>gf', ':only<CR> gf')
-	vim.keymap.set('n', '<C-d>', ':q<CR>')
-	vim.keymap.set('n', '<leader>c', ':noh<CR>')
-	vim.keymap.set('n', '<leader>vim', ':e $MYVIMRC<CR>')
-	vim.keymap.set('n', '<leader>Y', 'ggVG"+y') -- select entire buffer
-	vim.keymap.set('n', '<leader>re', ':%s/<C-r><C-w>\\C//gc<Left><Left><Left>')
-	vim.keymap.set('n', '<leader>ry', ':%s/<C-r>"\\C//gc<Left><Left><Left>')
-	vim.keymap.set('n', '<leader>R', ':%s//gc<Left><Left><Left>')
-	vim.keymap.set('n', 'E', ':Oil<CR>')
+  vim.keymap.set('n', 'D', '"_D')
+  vim.keymap.set('n', 'dd', '"_dd')
+  vim.keymap.set('n', '<C-n>', ':split<CR>')
+  vim.keymap.set('n', '<C-m>', ':vsplit<CR>')
+  vim.keymap.set('n', '<CR>', ':vsplit<CR>') -- mandatory in order for c-m to work in neovim
+  vim.keymap.set('n', '<leader>gf', ':only<CR> gf')
+  vim.keymap.set('n', '<C-d>', ':q<CR>')
+  vim.keymap.set('n', '<leader>c', ':noh<CR>')
+  vim.keymap.set('n', '<leader>vim', ':e $MYVIMRC<CR>')
+  vim.keymap.set('n', '<leader>Y', 'ggVG"+y') -- select entire buffer
+  vim.keymap.set('n', '<leader>re', ':%s/<C-r><C-w>\\C//gc<Left><Left><Left>')
+  vim.keymap.set('n', '<leader>ry', ':%s/<C-r>"\\C//gc<Left><Left><Left>')
+  vim.keymap.set('n', '<leader>R', ':%s//gc<Left><Left><Left>')
+  vim.keymap.set('n', 'E', ':Oil<CR>')
   -- normal mode: LSP
-	vim.keymap.set('n', '<leader>fm', vim.lsp.buf.format)
-	vim.keymap.set('n', '<leader>fD', vim.lsp.buf.declaration)
-	vim.keymap.set('n', '<leader>fd', vim.lsp.buf.definition)
-	vim.keymap.set('n', '<leader>fi', vim.lsp.buf.implementation)
-	vim.keymap.set('n', '<leader>fr', vim.lsp.buf.references)
-	vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
+  vim.keymap.set('n', '<leader>fm', vim.lsp.buf.format)
+  vim.keymap.set('n', '<leader>fD', vim.lsp.buf.declaration)
+  vim.keymap.set('n', '<leader>fd', vim.lsp.buf.definition)
+  vim.keymap.set('n', '<leader>fi', vim.lsp.buf.implementation)
+  vim.keymap.set('n', '<leader>fr', vim.lsp.buf.references)
+  vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
   -- normal mode: diagnostics
-	vim.keymap.set('n', '<leader>do', vim.diagnostic.open_float)
-	vim.keymap.set('n', '<leader>ds', vim.diagnostic.show)
-	vim.keymap.set('n', '<leader>dh', vim.diagnostic.hide)
+  vim.keymap.set('n', '<leader>do', vim.diagnostic.open_float)
+  vim.keymap.set('n', '<leader>ds', vim.diagnostic.show)
+  vim.keymap.set('n', '<leader>dh', vim.diagnostic.hide)
 
   -- visual mode
-	vim.keymap.set('v', 'd', '"_d')
-	vim.keymap.set('v', '<leader>y', '"+y') -- copy to clipboard
-	vim.keymap.set('v', '<leader>p', '"+p') -- paste from clipboard
-	vim.keymap.set('v', '<leader>re', ':s//gc<Left><Left><Left>') -- rename
-	vim.keymap.set('v', '<leader>ry', 'y:s/<C-r>"//gc<Left><Left><Left>') -- rename from clipboard
+  vim.keymap.set('v', 'd', '"_d')
+  vim.keymap.set('v', '<leader>y', '"+y') -- copy to clipboard
+  vim.keymap.set('v', '<leader>p', '"+p') -- paste from clipboard
+  vim.keymap.set('v', '<leader>re', ':s//gc<Left><Left><Left>') -- rename
+  vim.keymap.set('v', '<leader>ry', 'y:s/<C-r>"//gc<Left><Left><Left>') -- rename from clipboard
 
   -- insert mode
-	vim.keymap.set('i', '<C-l>', '<Right>')
+  vim.keymap.set('i', '<C-l>', '<Right>')
   vim.keymap.set('i', '<C-h>', '<Left>')
-	vim.keymap.set('i', '<C-k>', '<Up>')
-	vim.keymap.set('i', '<C-j>', '<Down>')
+  vim.keymap.set('i', '<C-k>', '<Up>')
+  vim.keymap.set('i', '<C-j>', '<Down>')
 end
 
 function config_dotnet()
-	local pid = vim.fn.getpid()
-	local home = vim.fn.getenv('HOME')
+  local pid = vim.fn.getpid()
+  local home = vim.fn.getenv('HOME')
 
   vim.g.OmniSharp_server_use_mono = 0
-	vim.g.OmniSharp_server_use_net6 = 1
-	vim.g.OmniSharp_highlighting = 0
+  vim.g.OmniSharp_server_use_net6 = 1
+  vim.g.OmniSharp_highlighting = 0
 
-	vim.lsp.config('omnisharp', {
+  vim.lsp.config('omnisharp', {
     on_attach = function(client, bufnr)
       client.server_capabilities.semanticTokensProvider = nil
       vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
     end,
     cmd = {home..'/.cache/omnisharp-vim/omnisharp-roslyn/OmniSharp', "--languageserver", "--hostPID", tostring(pid)};
-	})
-	vim.lsp.enable('omnisharp')
+  })
+  vim.lsp.enable('omnisharp')
 end
 
 function config_dart()
-	vim.lsp.config('dartls', {})
-	vim.lsp.enable('dartls')
+  vim.lsp.config('dartls', {})
+  vim.lsp.enable('dartls')
   vim.g.lsc_server_commands = {dart = "dart_language_server"}
   vim.g.lsc_enable_autocomplete = false
   vim.g.lsc_auto_map = false
@@ -326,9 +326,9 @@ end
 function config_rust()
   vim.g.rustfmt_autosave = 1
   vim.lsp.config('rust_analyzer', {
-		on_attach = function(client, bufnr)
+    on_attach = function(client, bufnr)
       client.server_capabilities.semanticTokensProvider = nil
-		end,
+    end,
     settings = {
       ['rust-analyzer'] = {
         check = {
@@ -392,41 +392,41 @@ function config_zig()
 end
 
 function config_clang_common()
-	vim.cmd([[
+  vim.cmd([[
     nnoremap <leader>fm :ClangFormat<CR>
     let g:clang_format#code_style = "google"
   ]])
-	vim.lsp.config('clangd', {})
-	vim.lsp.enable('clangd')
+  vim.lsp.config('clangd', {})
+  vim.lsp.enable('clangd')
 end
 
 function config_cpp()
-	vim.cmd([[
-		let g:clang_format#style_options = {
-			\ 'IndentWidth': 2,
-			\ 'ColumnLimit': 160,
-			\ 'DerivePointerAlignment': 'false',
-			\ 'SortIncludes': 'true',
-			\ 'IncludeBlocks': 'Preserve',
-			\ 'SpacesBeforeTrailingComments': 1,
-			\ 'SpaceBeforeCpp11BracedList': 'false',
-		\ }
-	]])
+  vim.cmd([[
+    let g:clang_format#style_options = {
+      \ 'IndentWidth': 2,
+      \ 'ColumnLimit': 160,
+      \ 'DerivePointerAlignment': 'false',
+      \ 'SortIncludes': 'true',
+      \ 'IncludeBlocks': 'Preserve',
+      \ 'SpacesBeforeTrailingComments': 1,
+      \ 'SpaceBeforeCpp11BracedList': 'false',
+    \ }
+  ]])
 end
 
 function config_c()
-	vim.cmd([[
-		let g:clang_format#style_options = {
-			\ 'IndentWidth': 4,
-			\ 'ColumnLimit': 120,
-			\ 'SortIncludes': 'true',
-			\ 'IncludeBlocks': 'Preserve',
-			\ 'SpacesBeforeTrailingComments': 1,
+  vim.cmd([[
+    let g:clang_format#style_options = {
+      \ 'IndentWidth': 4,
+      \ 'ColumnLimit': 120,
+      \ 'SortIncludes': 'true',
+      \ 'IncludeBlocks': 'Preserve',
+      \ 'SpacesBeforeTrailingComments': 1,
       \ 'BreakBeforeBraces': 'Linux',
-			\ 'DerivePointerAlignment': 'false',
+      \ 'DerivePointerAlignment': 'false',
       \ 'PointerAlignment': 'Right',
-		\ }
-	]])
+    \ }
+  ]])
 end
 
 function config_lsp_diagnostics()
@@ -443,39 +443,39 @@ end
 
 function config_lsp()
   config_clang_common()
-	config_dotnet()
-	config_dart()
-	config_go()
-	config_typescript()
-	config_python()
+  config_dotnet()
+  config_dart()
+  config_go()
+  config_typescript()
+  config_python()
   config_rust()
   config_zig()
-	config_formatters()
-	config_lsp_diagnostics()
+  config_formatters()
+  config_lsp_diagnostics()
 end
 
 function config_formatters()
-	vim.cmd([[
-		autocmd FileType cs lua config_key_mappings()
-		autocmd FileType go lua config_key_mappings()
-		autocmd FileType dart lua config_key_mappings()
-		autocmd FileType javascript nnoremap <leader>fm :call JsBeautify()<CR>
-		autocmd FileType json nnoremap <leader>fm :call JsonBeautify()<CR>
-		autocmd FileType jsx nnoremap <leader>fm :call JsxBeautify()<CR>
-		autocmd FileType html nnoremap <leader>fm :call HtmlBeautify()<CR>
-		autocmd FileType css nnoremap <leader>fm :call CSSBeautify()<CR>
-		autocmd FileType cpp lua config_cpp()
-		autocmd FileType c lua config_c()
-		autocmd FileType rs nnoremap <leader>fm :RustFmt<CR>
-		autocmd FileType python nnoremap <leader>fm :call Black()<CR>
-		au BufRead,BufNewFile *.vm set filetype=velocity
-		au BufRead,BufNewFile *.lox set filetype=lua
-	]])
+  vim.cmd([[
+    autocmd FileType cs lua config_key_mappings()
+    autocmd FileType go lua config_key_mappings()
+    autocmd FileType dart lua config_key_mappings()
+    autocmd FileType javascript nnoremap <leader>fm :call JsBeautify()<CR>
+    autocmd FileType json nnoremap <leader>fm :call JsonBeautify()<CR>
+    autocmd FileType jsx nnoremap <leader>fm :call JsxBeautify()<CR>
+    autocmd FileType html nnoremap <leader>fm :call HtmlBeautify()<CR>
+    autocmd FileType css nnoremap <leader>fm :call CSSBeautify()<CR>
+    autocmd FileType cpp lua config_cpp()
+    autocmd FileType c lua config_c()
+    autocmd FileType rs nnoremap <leader>fm :RustFmt<CR>
+    autocmd FileType python nnoremap <leader>fm :call Black()<CR>
+    au BufRead,BufNewFile *.vm set filetype=velocity
+    au BufRead,BufNewFile *.lox set filetype=lua
+  ]])
 end
 
 function config_go()
-	vim.lsp.config('gopls', {})
-	vim.lsp.enable('gopls')
+  vim.lsp.config('gopls', {})
+  vim.lsp.enable('gopls')
   --Stop scratch window from opening(gocode->neocomplete)
   vim.g.go_fmt_command = "goimports"
 end
