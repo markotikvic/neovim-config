@@ -61,12 +61,8 @@ function config_lazy()
       { "ziglang/zig.vim" },
       { "peterhoeg/vim-qml", name = "vim-qml" },
       { "nvim-treesitter/nvim-treesitter", lazy = false, build = ':TSUpdate' },
-      { "bluz71/vim-nightfly-colors", name = "nightfly" },
-      { "bluz71/vim-moonfly-colors", name = "moonfly" },
-      { "nuvic/flexoki-nvim", name = "flexoki" },
-      { "savq/melange-nvim" },
-      { "wtfox/jellybeans.nvim", name = "jellybeans" },
       { "ellisonleao/gruvbox.nvim" },
+      { "stevearc/oil.nvim" },
       {
         'saghen/blink.cmp',
         version = '1.*',
@@ -175,63 +171,6 @@ function config_theme_gruvbox()
   vim.cmd("colorscheme gruvbox")
 end
 
-function config_theme_flexoki()
-  require("flexoki").setup({
-    styles = {
-        bold = false,
-        italic = false,
-    },
-  })
-  vim.cmd([[colorscheme flexoki]])
-end
-
-function config_theme_jellybeans()
-  require("jellybeans").setup({
-    transparent = false,
-    italics = false,
-    bold = false,
-    flat_ui = false, -- toggles "flat UI" for pickers
-    background = {
-      dark = "jellybeans", -- default dark palette
-      light = "jellybeans", -- default light palette
-    },
-    plugins = {
-      all = false,
-      auto = true, -- will read lazy.nvim and apply the colors for plugins that are installed
-    },
-  })
-  vim.cmd([[colorscheme jellybeans]])
-end
-
-function config_theme_melange()
-  vim.g.melange_enable_font_variants = {
-    bold = false,
-    italic = false,
-    underline = false,
-    undercurl = false,
-    strikethrough = false,
-  }
-  vim.cmd([[colorscheme melange]])
-
-  -- Overwrite Delimiter color for better contrast in melange.lua
-  -- Delimiter = { fg = "#C1A78E" } (this is a.com color)
-  vim.api.nvim_set_hl(0, "Delimiter", { fg = "#C1A78E" })
-end
-
-function config_theme_nightfly()
-  vim.g.nightflyIntalics = false
-  -- vim.g.nightflyNormalFloat = true
-  -- vim.o.winborder = "single"
-  vim.cmd([[colorscheme nightfly]])
-end
-
-function config_theme_moonfly()
-  vim.g.moonflyIntalics = false
-  -- vim.g.moonflyNormalFloat = true
-  -- vim.o.winborder = "single"
-  vim.cmd([[colorscheme moonfly]])
-end
-
 function config_minipick()
   require('mini.pick').setup({
     mappings = {
@@ -316,7 +255,7 @@ function config_key_mappings()
 	vim.keymap.set('n', '<leader>re', ':%s/<C-r><C-w>\\C//gc<Left><Left><Left>')
 	vim.keymap.set('n', '<leader>ry', ':%s/<C-r>"\\C//gc<Left><Left><Left>')
 	vim.keymap.set('n', '<leader>R', ':%s//gc<Left><Left><Left>')
-	vim.keymap.set('n', 'E', ':Explore<CR>')
+	vim.keymap.set('n', 'E', ':Oil<CR>')
   -- normal mode: LSP
 	vim.keymap.set('n', '<leader>fm', vim.lsp.buf.format)
 	vim.keymap.set('n', '<leader>fD', vim.lsp.buf.declaration)
@@ -332,6 +271,7 @@ function config_key_mappings()
   -- visual mode
 	vim.keymap.set('v', 'd', '"_d')
 	vim.keymap.set('v', '<leader>y', '"+y') -- copy to clipboard
+	vim.keymap.set('v', '<leader>p', '"+p') -- paste from clipboard
 	vim.keymap.set('v', '<leader>re', ':s//gc<Left><Left><Left>') -- rename
 	vim.keymap.set('v', '<leader>ry', 'y:s/<C-r>"//gc<Left><Left><Left>') -- rename from clipboard
 
@@ -378,7 +318,7 @@ function config_python()
     let g:python3_host_prog = $HOME . '/.local/venv/nvim/bin/python'
     let g:black#settings = {
         \ 'fast': 1,
-        \ 'line_length': 120
+        \ 'line_length': 80
     \}
   ]])
 end
@@ -463,7 +403,7 @@ end
 function config_cpp()
 	vim.cmd([[
 		let g:clang_format#style_options = {
-			\ 'IndentWidth': 4,
+			\ 'IndentWidth': 2,
 			\ 'ColumnLimit': 160,
 			\ 'DerivePointerAlignment': 'false',
 			\ 'SortIncludes': 'true',
@@ -544,15 +484,37 @@ function config_typescript()
   vim.g.typescript_compiler_binary = "tsc --noEmit"
 end
 
+function config_oil()
+  require("oil").setup({
+    columns = {
+      "icon", "size", "mtime"
+    },
+    view_options = {
+      show_hidden = true
+    }
+  })
+end
+
+function config_gui()
+  if not vim.g.neovide then
+    return
+  end
+
+  vim.o.guifont = "Liberation Mono:h11"
+  vim.g.neovide_cursor_animation_length = 0.15
+end
+
 function config_neovim()
   config_lazy()
   config_vim_o()
   config_key_mappings()
   config_theme()
   --config_telescope()
+  config_oil()
   config_minipick()
   config_treesitter()
   config_lsp()
+  config_gui()
 end
 
 config_neovim()
