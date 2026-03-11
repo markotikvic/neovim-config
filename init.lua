@@ -188,14 +188,17 @@ function config_minipick()
 end
 
 function config_telescope()
+  local actions = require('telescope.actions')
   require('telescope').setup{
     defaults = {
       layout_strategy = 'vertical',
-      file_ignore_patterns = {".git", "node_modules", "build", "Debug", "bin", "obj", "install"},
+      preview = false,
+      file_ignore_patterns = {".git", "node_modules", "build", "Debug", "Release", "bin", "obj", "install"},
       mappings = {
         i = {
-          ["<C-j>"] = require('telescope.actions').move_selection_next,
-          ["<C-k>"] = require('telescope.actions').move_selection_previous,
+          ["<C-j>"] = actions.move_selection_next,
+          ["<C-k>"] = actions.move_selection_previous,
+          ["<ESC>"] = actions.close,
         },
       },
     },
@@ -206,7 +209,7 @@ function config_telescope()
         --sort_lastused = true,
         mappings = {
           i = {
-            ["<C-d>"] = "delete_buffer",
+            ["<C-d>"] = actions.delete_buffer,
           }
         }
       },
@@ -509,10 +512,10 @@ function config_neovim()
   config_vim_o()
   config_key_mappings()
   config_theme()
-  --config_telescope()
   config_oil()
-  config_minipick()
   config_treesitter()
+  --config_minipick()
+  config_telescope()
   config_lsp()
   config_gui()
 end
