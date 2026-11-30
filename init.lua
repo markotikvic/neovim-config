@@ -27,22 +27,15 @@ function config_lazy()
     spec = {
       -- add your plugins here
       --{ 'vim-scripts/AutoComplPop' },
+      { "ellisonleao/gruvbox.nvim" },
+      { "wtfox/jellybeans.nvim", lazy = false, priority = 1000 },
+      { "loctvl842/monokai-pro.nvim", lazy = false, priority = 1000 },
+      { "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000 },
+      { 'tpope/vim-fugitive' },
+      { 'neovim/nvim-lspconfig' },
+      { 'itchyny/vim-gitbranch' },
       { 'junegunn/fzf' },
       { 'junegunn/fzf.vim' },
-      { 'tpope/vim-fugitive' },
-      { 'itchyny/vim-gitbranch' },
-      { 'neovim/nvim-lspconfig' },
-      { 'fatih/vim-go' },
-      { 'moll/vim-node' },
-      { 'pangloss/vim-javascript' },
-      { 'maksimr/vim-jsbeautify' },
-      { 'leafgarland/typescript-vim' },
-      { 'dart-lang/dart-vim-plugin' },
-      { 'natebosch/vim-lsc' },
-      { 'natebosch/vim-lsc-dart' },
-      { 'OmniSharp/omnisharp-vim' },
-      { 'rhysd/vim-clang-format' },
-      { 'averms/black-nvim' },
       { 'nvim-mini/mini.pick' },
       {
         'nvim-telescope/telescope-fzf-native.nvim',
@@ -52,16 +45,11 @@ function config_lazy()
         'nvim-telescope/telescope.nvim', tag = 'v0.2.0',
         dependencies = { 'nvim-lua/plenary.nvim' }
       },
-      { 'udalov/kotlin-vim' },
-      { "rust-lang/rust.vim" },
       {
         'nvim-lualine/lualine.nvim'
         --dependencies = { 'nvim-tree/nvim-web-devicons' }
       },
-      { "ziglang/zig.vim" },
-      { "peterhoeg/vim-qml", name = "vim-qml" },
       { "nvim-treesitter/nvim-treesitter", lazy = false, build = ':TSUpdate' },
-      { "ellisonleao/gruvbox.nvim" },
       { "stevearc/oil.nvim" },
       {
         'saghen/blink.cmp',
@@ -89,10 +77,26 @@ function config_lazy()
         },
         opts_extend = { "sources.default" }
       },
+      { 'fatih/vim-go' },
+      { 'moll/vim-node' },
+      { 'pangloss/vim-javascript' },
+      { 'maksimr/vim-jsbeautify' },
+      { 'leafgarland/typescript-vim' },
+      { 'dart-lang/dart-vim-plugin' },
+      { 'OmniSharp/omnisharp-vim' },
+      { 'rhysd/vim-clang-format' },
+      { 'averms/black-nvim' },
+      { "ziglang/zig.vim" },
+      { "peterhoeg/vim-qml", name = "vim-qml" },
+      { 'udalov/kotlin-vim' },
+      { "rust-lang/rust.vim" },
+      { 'natebosch/vim-lsc' },
+      { 'natebosch/vim-lsc-dart' },
     },
     -- Configure any other settings here. See the documentation for more details.
     -- colorscheme that will be used when installing plugins.
-    install = { colorscheme = { "gruvbox" } },
+    -- install = { colorscheme = { "jellybeans" } },
+    install = { colorscheme = { "jellybeans" } },
     -- automatically check for plugin updates
     checker = { enabled = false },
   })
@@ -101,10 +105,27 @@ end
 function config_status_line()
   require('lualine').setup {
     options = {
-      icons_enabled = true,
+      icons_enabled = false,
       theme = 'auto',
+      section_separators = { },
+      component_separators = { },
       --section_separators = { left = '', right = '' },
       --component_separators = { left = '', right = '' }
+    },
+    sections = {
+      lualine_b = { 'filename', 'location' },
+      lualine_c = { 'progress' },
+      lualine_x = { 'encoding', 'fileformat' },
+      lualine_y = { },
+      lualine_z = {
+        {
+          'branch',
+          fmt = function(str)
+            if #str > 17 then return str:sub(1, 17) end
+            return str
+          end
+        }
+      },
     },
   }
 end
@@ -140,7 +161,9 @@ function config_theme()
   vim.o.syntax = "on"
   vim.o.syntax = "enable"
   --vim.o.cc = "81"
-  config_theme_gruvbox()
+  --config_theme_gruvbox()
+  config_theme_jellybeans()
+  --config_theme_moonfly()
   config_status_line()
 end
 
@@ -171,6 +194,25 @@ function config_theme_gruvbox()
   vim.cmd("colorscheme gruvbox")
 end
 
+function config_theme_jellybeans()
+  require("jellybeans").setup({
+    transparent = false,
+    italics = false,
+    bold = false,
+    flat_ui = false,
+    background = {
+      dark = "jellybeans",
+      light = "jellybeans",
+    }
+  })
+  vim.cmd("colorscheme jellybeans")
+end
+
+function config_theme_moonfly()
+  vim.g.moonflyItalics = false
+  vim.cmd("colorscheme moonfly")
+end
+
 function config_minipick()
   require('mini.pick').setup({
     mappings = {
@@ -192,8 +234,9 @@ function config_telescope()
   require('telescope').setup{
     defaults = {
       layout_strategy = 'vertical',
+      --layout_config = { width = 0.99, height = 0.99 },
       preview = false,
-      file_ignore_patterns = {".git", "node_modules", "build", "Debug", "Release", "bin", "obj", "install"},
+      file_ignore_patterns = {".git", "node_modules", "build", "Debug", "Release", "bin", "install"},
       mappings = {
         i = {
           ["<C-j>"] = actions.move_selection_next,
@@ -216,6 +259,7 @@ function config_telescope()
     },
     extensions = {},
   }
+  vim.api.nvim_set_hl(0, "TelescopeSelection",  { fg = "#e6a75a" })
 
   local builtin = require('telescope.builtin')
   vim.keymap.set('n', '<leader>a', builtin.buffers, {})
@@ -421,7 +465,7 @@ function config_c()
   vim.cmd([[
     let g:clang_format#style_options = {
       \ 'IndentWidth': 4,
-      \ 'ColumnLimit': 120,
+      \ 'ColumnLimit': 80,
       \ 'SortIncludes': 'true',
       \ 'IncludeBlocks': 'Preserve',
       \ 'SpacesBeforeTrailingComments': 1,
@@ -432,7 +476,7 @@ function config_c()
   ]])
 end
 
-function config_lsp_diagnostics()
+function config_diagnostics()
   vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
     vim.lsp.diagnostic.on_publish_diagnostics,
     {
@@ -442,6 +486,12 @@ function config_lsp_diagnostics()
       underline = true,
     }
   )
+  vim.diagnostic.config({
+    virtual_text = false,
+    signs = false,
+    update_in_insert = false,
+    underline = false,
+  })
 end
 
 function config_lsp()
@@ -454,7 +504,7 @@ function config_lsp()
   config_rust()
   config_zig()
   config_formatters()
-  config_lsp_diagnostics()
+  config_diagnostics()
 end
 
 function config_formatters()
@@ -499,12 +549,18 @@ function config_oil()
 end
 
 function config_gui()
-  if not vim.g.neovide then
-    return
-  end
+  if vim.g.neovide then
+    vim.o.guifont = "Liberation Mono:h11"
 
-  vim.o.guifont = "Liberation Mono:h11"
-  vim.g.neovide_cursor_animation_length = 0.15
+    vim.g.neovide_full_screen = true
+
+    vim.g.neovide_cursor_animation_length = 0.0
+    vim.g.neovide_position_animation_length = 0.0
+    vim.g.neovide_scroll_animation_length = 0.0
+
+    vim.g.neovide_text_gama = 0.1
+    vim.g.neovide_text_contrast = 0.8
+  end
 end
 
 function config_neovim()
@@ -517,7 +573,7 @@ function config_neovim()
   --config_minipick()
   config_telescope()
   config_lsp()
-  config_gui()
+  --config_gui()
 end
 
 config_neovim()
