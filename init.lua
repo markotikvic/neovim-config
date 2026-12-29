@@ -1,5 +1,4 @@
-function config_lazy()
-  -- Bootstrap lazy.nvim
+function bootstrap_lazy()
   local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
   if not (vim.uv or vim.loop).fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
@@ -15,7 +14,10 @@ function config_lazy()
     end
   end
   vim.opt.rtp:prepend(lazypath)
+end
 
+function config_lazy()
+  bootstrap_lazy()
   -- Make sure to setup `mapleader` and `maplocalleader` before
   -- loading lazy.nvim so that mappings are correct.
   -- This is also a good place to setup other settings (vim.opt)
@@ -25,12 +27,9 @@ function config_lazy()
   -- Setup lazy.nvim
   require("lazy").setup({
     spec = {
-      -- add your plugins here
-      --{ 'vim-scripts/AutoComplPop' },
-      { "ellisonleao/gruvbox.nvim" },
       { "wtfox/jellybeans.nvim", lazy = false, priority = 1000 },
-      { "loctvl842/monokai-pro.nvim", lazy = false, priority = 1000 },
       { "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000 },
+      { 'https://github.com/vague-theme/vague.nvim' },
       { 'tpope/vim-fugitive' },
       { 'neovim/nvim-lspconfig' },
       { 'itchyny/vim-gitbranch' },
@@ -41,14 +40,8 @@ function config_lazy()
         'nvim-telescope/telescope-fzf-native.nvim',
         build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install'
       },
-      {
-        'nvim-telescope/telescope.nvim', tag = 'v0.2.0',
-        dependencies = { 'nvim-lua/plenary.nvim' }
-      },
-      {
-        'nvim-lualine/lualine.nvim'
-        --dependencies = { 'nvim-tree/nvim-web-devicons' }
-      },
+      { 'nvim-telescope/telescope.nvim', tag = 'v0.2.0', dependencies = { 'nvim-lua/plenary.nvim' } },
+      { 'nvim-lualine/lualine.nvim' },
       { "nvim-treesitter/nvim-treesitter", lazy = false, build = ':TSUpdate' },
       { "stevearc/oil.nvim" },
       {
@@ -87,17 +80,9 @@ function config_lazy()
       { 'rhysd/vim-clang-format' },
       { 'averms/black-nvim' },
       { "ziglang/zig.vim" },
-      { "peterhoeg/vim-qml", name = "vim-qml" },
-      { 'udalov/kotlin-vim' },
       { "rust-lang/rust.vim" },
-      { 'natebosch/vim-lsc' },
-      { 'natebosch/vim-lsc-dart' },
     },
-    -- Configure any other settings here. See the documentation for more details.
-    -- colorscheme that will be used when installing plugins.
-    -- install = { colorscheme = { "jellybeans" } },
-    install = { colorscheme = { "jellybeans" } },
-    -- automatically check for plugin updates
+    install = { colorscheme = { "moonfly" } },
     checker = { enabled = false },
   })
 end
@@ -130,7 +115,7 @@ function config_status_line()
   }
 end
 
-function config_vim_o()
+function config_vim_options()
   vim.cmd([[filetype plugin indent on]])
   vim.g.acp_ignorecaseOption = 0
   vim.g.acp_enableAtStartup = 0
@@ -162,8 +147,9 @@ function config_theme()
   vim.o.syntax = "enable"
   --vim.o.cc = "81"
   --config_theme_gruvbox()
-  config_theme_jellybeans()
-  --config_theme_moonfly()
+  --config_theme_jellybeans()
+  config_theme_moonfly()
+  --vim.cmd.colorscheme('vague')
   config_status_line()
 end
 
@@ -234,7 +220,11 @@ function config_telescope()
   require('telescope').setup{
     defaults = {
       layout_strategy = 'vertical',
-      --layout_config = { width = 0.99, height = 0.99 },
+      layout_config = {
+        width = { padding = 0 },
+        height = 0.3,
+        anchor = "S",
+      },
       preview = false,
       file_ignore_patterns = {".git", "node_modules", "build", "Debug", "Release", "bin", "install"},
       mappings = {
@@ -268,7 +258,7 @@ function config_telescope()
 end
 
 function config_treesitter()
-  require'nvim-treesitter'.install { "c", "cpp", "lua", "rust", "go", "vim", "vimdoc", "query", "markdown", "markdown_inline" }
+  require'nvim-treesitter'.install { "c", "cpp", "lua", "rust", "go", "vim", "vimdoc", "c_sharp", "query", "markdown", "markdown_inline" }
 
   vim.api.nvim_create_autocmd('FileType', {
     pattern = { 'c', 'cpp', 'lua', 'rs', 'go', 'py', 'cs', 'md', 'js', 'ts' },
@@ -329,21 +319,22 @@ function config_key_mappings()
   vim.keymap.set('i', '<C-j>', '<Down>')
 end
 
-function config_dotnet()
-  local pid = vim.fn.getpid()
-  local home = vim.fn.getenv('HOME')
+function config_csharp()
+  --local pid = vim.fn.getpid()
+  --local home = vim.fn.getenv('HOME')
 
   vim.g.OmniSharp_server_use_mono = 0
-  vim.g.OmniSharp_server_use_net6 = 1
+  --vim.g.OmniSharp_server_use_net6 = 1
   vim.g.OmniSharp_highlighting = 0
 
-  vim.lsp.config('omnisharp', {
-    on_attach = function(client, bufnr)
-      client.server_capabilities.semanticTokensProvider = nil
-      vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
-    end,
-    cmd = {home..'/.cache/omnisharp-vim/omnisharp-roslyn/OmniSharp', "--languageserver", "--hostPID", tostring(pid)};
-  })
+  --vim.lsp.config('omnisharp', {
+  --  on_attach = function(client, bufnr)
+  --    client.server_capabilities.semanticTokensProvider = nil
+  --    vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
+  --  end,
+  --  cmd = {home..'/.cache/omnisharp-vim/omnisharp-roslyn/OmniSharp', "--languageserver", "--hostPID", tostring(pid)};
+  --})
+  vim.lsp.config('omnisharp',{})
   vim.lsp.enable('omnisharp')
 end
 
@@ -496,8 +487,8 @@ end
 
 function config_lsp()
   config_clang_common()
-  config_dotnet()
-  config_dart()
+  config_csharp()
+  --config_dart()
   config_go()
   config_typescript()
   config_python()
@@ -565,7 +556,7 @@ end
 
 function config_neovim()
   config_lazy()
-  config_vim_o()
+  config_vim_options()
   config_key_mappings()
   config_theme()
   config_oil()
