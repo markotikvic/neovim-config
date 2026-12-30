@@ -82,7 +82,7 @@ function config_lazy()
       { "ziglang/zig.vim" },
       { "rust-lang/rust.vim" },
     },
-    install = { colorscheme = { "moonfly" } },
+    install = { colorscheme = { "vague" } },
     checker = { enabled = false },
   })
 end
@@ -148,9 +148,18 @@ function config_theme()
   --vim.o.cc = "81"
   --config_theme_gruvbox()
   --config_theme_jellybeans()
-  config_theme_moonfly()
-  --vim.cmd.colorscheme('vague')
+  --config_theme_moonfly()
+  config_theme_vague()
   config_status_line()
+end
+
+function config_theme_vague()
+  require('vague').setup({
+    transparent = false,
+    italic = false,
+    bold = false,
+  })
+  vim.cmd.colorscheme('vague')
 end
 
 function config_theme_gruvbox()
